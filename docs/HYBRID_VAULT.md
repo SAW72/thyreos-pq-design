@@ -37,7 +37,7 @@ One registered key carries both an ML-DSA component and an SLH-DSA component:
 
 - **Compact mode (default):** ML-DSA only. Fast, small.
 - **Full mode (governance-activated):** every signature must verify under both components. Triggered if lattice assumptions are publicly questioned.
-- **Retroactive verification:** even if both ML-DSA and any classical leg fail later, past signatures remain valid under the hash-based component.
+- **Retroactive verification:** applies only to full-mode spends that already contain the hash-based signature. Compact-mode spends do not sign the hash-based component and carry no hash-based signature to verify retroactively; turning full mode on does not add a hash-based witness to spends already included. A vault that wants retroactive hash-based verification on a spend before full mode activates must sign that spend in full mode.
 
 ## Block-space model (947 KB body cap)
 
